@@ -1,0 +1,15 @@
+{{ define "main" }}
+  <main id="content" class="content dm-page">
+    {{ if .Params.question }}<p class="dm-name">{{ partial "mark.html" .Weight }}<span>{{ T (printf "mark%d" .Weight) }}</span></p>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.question }}
+      <p class="dm-question">{{ . }}</p>
+      <p class="dm-meta">
+        <span>{{ partial "status.html" $ }}</span>
+        {{ if (index hugo.Data.projects (sub $.Weight 1)).docs }}<a href="{{ printf "%s/%sget-started/" $.Title (cond (eq site.Language.Lang "en") "" (printf "%s/" site.Language.Lang)) | absURL }}">{{ T "docs" }}</a>{{ end }}
+        <a href="https://github.com/Depthmark/{{ $.Title }}">{{ T "code" }}</a>
+      </p>
+    {{ end }}
+    {{ .Content }}
+  </main>
+{{ end }}

@@ -1,0 +1,72 @@
+[seeProjects]
+other = "Voir les quatre projets"
+[howTheyConnect]
+other = "Comment ils s’articulent"
+[restedOn]
+other = "La réponse repose souvent sur :"
+[docs]
+other = "Lire la documentation"
+[code]
+other = "Code sur GitHub"
+
+# The connection diagram
+[mapTitle]
+other = "Comment les quatre projets s’articulent"
+[mapDesc]
+other = "Les règles et les vérifications agissent sur la demande de tirage, l’accès agit pendant l’exécution du workflow, et la trace est gardée ensuite. Deux liens ne sont pas encore publiés : repositories-settings exigera le résultat de ci-check, et github-sts donnera à ci-logbook un jeton en lecture seule et son journal d’échanges. Des charts Helm installent les services publiés sur Kubernetes."
+[stage1]
+other = "Demande de tirage"
+[stage1Note]
+other = "un changement est proposé"
+[stage2]
+other = "Exécution du workflow"
+[stage2Note]
+other = "une tâche demande un accès"
+[stage3]
+other = "Après l’exécution"
+[stage3Note]
+other = "la trace reste"
+[released]
+other = "Publié"
+[comingSoon]
+other = "Bientôt disponible"
+[box1a]
+other = "Montre les changements"
+[box1b]
+other = "dans la demande, puis"
+[box1c]
+other = "les applique à la fusion"
+[box2a]
+other = "Lancera les vérifications"
+[box2b]
+other = "dans des bacs à sable et"
+[box2c]
+other = "publiera leurs résultats"
+[box3a]
+other = "Échange l’identité d’une"
+[box3b]
+other = "exécution contre un jeton"
+[box3c]
+other = "d’un dépôt, d’une heure"
+[box4a]
+other = "Stocke une seule fois les"
+[box4b]
+other = "journaux choisis et peut"
+[box4c]
+other = "y chercher des secrets"
+[link1a]
+other = "définira le ruleset qui"
+[link1b]
+other = "exige sa vérification"
+[link2a]
+other = "donnera un jeton en lecture"
+[link2b]
+other = "et son journal d’échanges"
+[helm]
+other = "Charts Helm"
+[helmNote]
+other = "Installent un service publié sur Kubernetes"
+[keyReleased]
+other = "publié"
+[keyNotYet]
+other = "pas encore publié"

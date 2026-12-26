@@ -1,0 +1,22 @@
+[projects]
+other = "Projets"
+[allProjects]
+other = "Tous les projets"
+[howItConnects]
+other = "Comment tout s’articule"
+[about]
+other = "À propos"
+[menu]
+other = "Menu"
+[pages]
+other = "Pages"
+[mark1]
+other = "Règles"
+[mark2]
+other = "Vérifications"
+[mark3]
+other = "Accès"
+[mark4]
+other = "Trace"
+[tagline]
+other = "Gouvernance open source de la livraison logicielle. Licence MIT."

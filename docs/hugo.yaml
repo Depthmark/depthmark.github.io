@@ -1,0 +1,49 @@
+# The one place the address is set. Every internal link follows it, including
+# under a path such as /.github/.
+baseURL: https://depthmark.github.io/
+locale: en-us
+title: Depthmark
+enableRobotsTXT: true
+disableKinds: [taxonomy, term]
+
+defaultContentLanguage: en
+
+module:
+  imports:
+    - path: github.com/Depthmark/depthmark.github.io/kit
+
+# Release tags are read from the GitHub API; keep them for an hour, not forever.
+caches:
+  getresource:
+    maxAge: 1h
+
+languages:
+  en:
+    label: English
+    locale: en
+    weight: 1
+    contentDir: content/en
+    params:
+      description: Open-source governance for software delivery
+  fr:
+    label: Français
+    locale: fr
+    weight: 2
+    contentDir: content/fr
+    params:
+      description: Gouvernance open source de la livraison logicielle
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
+
+params:
+  search:
+    enable: true
+    type: flexsearch
+    flexsearch:
+      index: content
+      tokenize: forward

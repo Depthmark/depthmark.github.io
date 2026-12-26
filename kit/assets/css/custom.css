@@ -1,0 +1,116 @@
+/* Brand tokens, from the project's brand/tokens.css. Only the selectors differ:
+   Hextra marks the dark theme with .dark on <html>. */
+:root {
+  --bg: #ffffff; --surface: #f3f6fb; --raised: #e4ebf6; --border: #c5d2e6; --line: #7387a8;
+  --ink: #0a0f1e; --muted: #4a5d80; --link: #005fd1; --action: #005fd1; --on-action: #ffffff;
+  --mark-1: #3b9eff; --mark-2: #0070f3; --mark-3: #0a4a9e; --mark-4: #0a0f1e;
+  --on-mark-1: #0a0f1e; --on-mark-2: #ffffff; --on-mark-3: #ffffff; --on-mark-4: #ffffff;
+  --mark-off: #c5d2e6;
+  --space-1: 4px; --space-2: 8px; --space-3: 16px; --space-4: 24px; --space-5: 40px; --space-6: 72px;
+  --radius-sm: 4px; --radius-md: 7px;
+  --font-display: "IBM Plex Sans", system-ui, sans-serif;
+  --font-body: Inter, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+.dark {
+  --bg: #0a0f1e; --surface: #0f1b2d; --raised: #1a2d4a; --border: #1e3a5f; --line: #4c6a94;
+  --ink: #e8eef8; --muted: #93a5c4; --link: #3b9eff; --action: #3b9eff; --on-action: #0a0f1e;
+  --mark-1: #e8eef8; --mark-2: #8cc6ff; --mark-3: #3b9eff; --mark-4: #0070f3;
+  --on-mark-1: #0a0f1e; --on-mark-2: #0a0f1e; --on-mark-3: #0a0f1e; --on-mark-4: #ffffff;
+  --mark-off: #2a4a75;
+}
+
+/* Hextra: its own scales, set to the brand's. Everything the theme draws follows. */
+:root {
+  --primary-hue: 213deg; --primary-saturation: 100%; --primary-lightness: 41%;
+  --hx-font-sans: var(--font-body); --hx-font-mono: var(--font-mono);
+  --hx-radius-md: var(--radius-sm); --hx-radius-lg: var(--radius-sm); --hx-radius-xl: var(--radius-md); --hx-radius-3xl: var(--radius-md);
+  --hx-color-dark: #0a0f1e;
+  --hx-color-gray-50: #f3f6fb; --hx-color-gray-100: #e4ebf6; --hx-color-gray-200: #c5d2e6; --hx-color-gray-300: #c5d2e6;
+  --hx-color-gray-400: #93a5c4; --hx-color-gray-500: #4a5d80; --hx-color-gray-600: #4a5d80;
+  --hx-color-gray-700: #0a0f1e; --hx-color-gray-800: #0a0f1e; --hx-color-gray-900: #0a0f1e;
+  --hx-color-slate-50: #e8eef8; --hx-color-slate-100: #e8eef8; --hx-color-slate-900: #0a0f1e;
+  --hx-color-neutral-200: #c5d2e6; --hx-color-neutral-300: #c5d2e6; --hx-color-neutral-400: #93a5c4; --hx-color-neutral-500: #4c6a94;
+  --hx-color-neutral-600: #4c6a94; --hx-color-neutral-700: #1e3a5f; --hx-color-neutral-800: #1e3a5f; --hx-color-neutral-900: #0f1b2d;
+  --gutter: max(var(--space-4), calc((100% - 80rem) / 2 + var(--space-4))); /* the page column, as a padding */
+  --bar: 56px; --docs-bar: 48px; --navbar-height: var(--bar);
+}
+.dark { --primary-hue: 210deg; --primary-lightness: 62%; }
+:root:has(.dm-docs) { --navbar-height: calc(var(--bar) + var(--docs-bar)); }
+
+/* The theme places these for a header of its own height */
+@media (min-width: 768px) { .hextra-sidebar-container { top: var(--navbar-height) !important; } }
+.hextra-toc > div { top: var(--navbar-height) !important; }
+.hextra-toc div { box-shadow: none !important; }
+html { scroll-padding-top: calc(var(--navbar-height) + var(--space-3)); }
+:is(.content, .hextra-toc) * { scroll-margin-top: 0 !important; }
+
+/* The bar, the projects panel and the project's row */
+.hextra-nav-container { background: var(--bg); border-bottom: 1px solid var(--border); }
+.dm-bar { display: flex; align-items: center; gap: var(--space-4); height: var(--bar); padding: 0 var(--gutter); font-size: 14px; white-space: nowrap; }
+.dm-bar > a:not(.dm-logo, .dm-project), .dm-switch { color: var(--muted); }
+.dm-bar > a:hover, .dm-bar > [aria-current], .dm-switch:hover { color: var(--ink) !important; }
+.dm-bar > :is(.dm-wide, .dm-section) { display: flex; align-items: center; height: 100%; border-block: 2px solid transparent; }
+.dm-bar > [aria-current] { border-bottom-color: var(--link); }
+.dm-logo img { width: 160px; height: auto; }
+.dm-switch { display: flex; align-items: center; gap: 4px; height: 100%; cursor: pointer; }
+.dm-tools { display: flex; align-items: center; gap: var(--space-1); margin-left: auto; color: var(--muted); }
+.dm-docs { height: var(--docs-bar); border-top: 1px solid var(--border); }
+.dm-project { display: flex; align-items: center; gap: var(--space-2); font: 600 16px/24px var(--font-display); }
+.dm-docs .dm-mark { width: 24px; height: 24px; }
+.dm-version { font-family: var(--font-mono); font-size: 13px; margin-left: calc(-1 * var(--space-2)); }
+.dm-mark { width: 40px; height: 40px; flex: none; }
+.dm-panel { position: fixed; inset: var(--bar) auto auto max(var(--space-3), calc((100vw - 80rem) / 2 + var(--space-4))); width: 320px; max-width: calc(100vw - 32px); margin: 0; padding: var(--space-2); color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); font-size: 14px; line-height: 20px; }
+@supports (position-area: bottom) { .dm-panel { inset: auto; position-area: bottom span-right; } }
+.dm-panel a { display: flex; align-items: center; gap: 12px; padding: var(--space-2); border-radius: var(--radius-sm); }
+.dm-panel a:hover, .dm-panel [aria-current] { background: var(--raised); }
+.dm-panel b { font-weight: 600; }
+.dm-panel :is(.dm-all, .dm-narrow) { color: var(--link); }
+.dm-bar .hextra-search-wrapper { display: block; flex: 0 1 256px; min-width: 0; margin-left: auto; }
+.hextra-search-wrapper kbd { color: var(--muted) !important; }
+.hextra-search-input { background: var(--surface) !important; border: 1px solid var(--border) !important; }
+/* The bar already has the theme and language switches */
+.hextra-sidebar-container > [data-toggle-animation] { display: none !important; }
+.hextra-footer { background: var(--surface) !important; border-top: 1px solid var(--border); }
+.hextra-footer p { padding: var(--space-4) var(--gutter); color: var(--muted); font-size: 14px; }
+a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--link) !important; outline-offset: 2px; box-shadow: none !important;
+}
+
+/* Text. Running text stays under 70 characters; tables, code and pictures go wider */
+body { color: var(--ink); }
+.content :is(h1, h2, h3, h4) { font-family: var(--font-display); color: var(--ink) !important; border: 0 !important; }
+.content h1 { font-size: 40px; line-height: 44px; font-weight: 700; letter-spacing: -.02em; margin: var(--space-2) 0 var(--space-3); }
+.content h2 { font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: -.012em; margin: var(--space-5) 0 var(--space-3); padding: 0; }
+.content h3 { font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: 0; margin: 32px 0 var(--space-2); }
+.content h4 { font-size: 18px; line-height: 26px; font-weight: 600; letter-spacing: 0; }
+.content > :is(p, ul, ol) { max-width: 36em; }
+.content :where(p, li, td, dd) a { color: var(--link) !important; }
+.content :is(td, th) { border-color: var(--border) !important; background: none !important; vertical-align: top; }
+.content th { background: var(--surface) !important; }
+.content :not(pre) > code { background: var(--surface) !important; border-color: var(--border) !important; color: inherit !important; }
+.content pre { background: var(--surface) !important; border: 1px solid var(--border); border-radius: var(--radius-md) !important; }
+/* The theme's own colours for these are too faint to read */
+.chroma :is(.c, .c1, .cm, .ch, .cs) { color: var(--muted) !important; }
+.chroma :is(.nb, .nv, .m, .mi, .mf) { color: var(--link) !important; }
+
+@media (min-width: 768px) { .hextra-search-wrapper + .dm-tools { margin-left: 0; } }
+/* Below this the links and the search box no longer fit side by side, so the links move into the menu */
+@media (min-width: 960px) { .dm-narrow { display: none !important; } }
+@media (max-width: 959.98px) { .dm-wide { display: none !important; } }
+/* Below this the French section names no longer fit; the sidebar lists the same sections */
+@media (max-width: 1199.98px) { .dm-section { display: none !important; } }
+@media (max-width: 767.98px) {
+  :root { --gutter: var(--space-3); }
+  .dm-bar { gap: var(--space-3); }
+  /* Search is always in sight: a line of its own on the main site, beside the name in the docs */
+  :root:has(.dm-bar > .hextra-search-wrapper) { --navbar-height: 104px; }
+  .dm-bar:has(> .hextra-search-wrapper) { flex-wrap: wrap; row-gap: 0; height: auto; padding-bottom: var(--space-2); }
+  .dm-bar > .hextra-search-wrapper { order: 1; flex: 1 0 100%; }
+  .dm-bar > .dm-switch { height: var(--bar); }
+  .dm-docs .dm-tools, .dm-docs .hextra-search-wrapper { flex: 1; }
+  .dm-version, .hextra-sidebar-container > :has(> .hextra-search-wrapper) { display: none !important; }
+  .hextra-search-results { position: fixed !important; inset: auto var(--space-3) auto !important; width: auto !important; max-width: none !important; }
+  .dm-logo img { width: 140px; }
+  .content h1 { font-size: 36px; line-height: 40px; }
+}

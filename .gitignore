@@ -1,0 +1,4 @@
+# Hugo build output
+docs/public/
+docs/resources/
+.hugo_build.lock

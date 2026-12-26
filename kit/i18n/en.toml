@@ -1,0 +1,22 @@
+[projects]
+other = "Projects"
+[allProjects]
+other = "All projects"
+[howItConnects]
+other = "How it connects"
+[about]
+other = "About"
+[menu]
+other = "Menu"
+[pages]
+other = "Pages"
+[mark1]
+other = "Rules"
+[mark2]
+other = "Checks"
+[mark3]
+other = "Access"
+[mark4]
+other = "Record"
+[tagline]
+other = "Open-source governance for software delivery. MIT licence."

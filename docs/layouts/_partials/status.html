@@ -1,0 +1,15 @@
+{{- /* The page's own status, or the tag of the project's latest release.
+     CI sets HUGO_GITHUB_TOKEN: its shared addresses run out of anonymous API calls. */ -}}
+{{- with .Params.status -}}
+  {{- . -}}
+{{- else -}}
+  {{- $url := printf "https://api.github.com/repos/Depthmark/%s/releases/latest" .Title -}}
+  {{- $tag := "" -}}
+  {{- $options := dict -}}
+  {{- with os.Getenv "HUGO_GITHUB_TOKEN" }}{{ $options = dict "headers" (dict "Authorization" (printf "Bearer %s" .)) }}{{ end -}}
+  {{- with try (resources.GetRemote $url $options) -}}
+    {{- with .Value }}{{ $tag = (transform.Unmarshal .).tag_name }}{{ end -}}
+  {{- end -}}
+  {{- if not $tag }}{{ warnf "no release tag from %s" $url }}{{ end -}}
+  {{- $tag | default (T "released") -}}
+{{- end -}}

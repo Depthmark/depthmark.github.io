@@ -1,0 +1,59 @@
+{{- /* The Depthmark bar, the same on every site. A site that sets params.project
+     gets a second row for that project's own docs. */ -}}
+{{- $page := . -}}
+{{- $project := site.Params.project -}}
+{{- $hub := cond (eq $project nil) (relURL "") site.Params.hub -}}
+{{- $lang := cond (eq site.Language.Lang "en") "" (printf "%s/" site.Language.Lang) -}}
+{{- $main := printf "%s%s" $hub $lang -}}
+{{- $links := slice
+  (dict "text" (T "howItConnects") "url" (printf "%show-it-connects/" $main))
+  (dict "text" (T "about") "url" (printf "%sabout/" $main))
+  (dict "text" "GitHub" "url" "https://github.com/Depthmark")
+-}}
+<div class="hextra-nav-container hx:sticky hx:top-0 hx:z-20 hx:w-full hx:print:hidden">
+  <nav class="dm-bar" aria-label="Depthmark">
+    <a class="dm-logo" href="{{ $main }}">
+      <img class="hx:dark:hidden" src="{{ "images/depthmark.svg" | relURL }}" alt="Depthmark" width="190" height="32" />
+      <img class="hx:hidden hx:dark:block" src="{{ "images/depthmark-dark.svg" | relURL }}" alt="Depthmark" width="190" height="32" />
+    </a>
+    <button class="dm-switch" type="button" popovertarget="dm-panel">
+      <span class="dm-wide">{{ T "projects" }}</span><span class="dm-narrow">{{ T "menu" }}</span>
+      {{- partial "utils/icon.html" (dict "name" "chevron-down" "attributes" "height=16 aria-hidden=true") -}}
+    </button>
+    {{- range $links }}<a class="dm-wide" href="{{ .url }}"{{ if eq .url $page.RelPermalink }} aria-current="page"{{ end }}>{{ .text }}</a>{{ end }}
+    {{- if and (not $project) site.Params.search.enable }}{{ partial "search.html" (dict "location" "navbar") }}{{ end }}
+    <span class="dm-tools">
+      {{- partial "language-switch.html" (dict "context" . "hideLabel" true "iconName" "translate" "iconHeight" 20 "location" "top" "class" "hx:p-2") -}}
+      {{- partial "theme-toggle.html" (dict "hideLabel" true "iconHeight" 20 "location" "top" "class" "hx:p-2") -}}
+    </span>
+  </nav>
+  <div id="dm-panel" class="dm-panel" popover>
+    {{- range $i, $p := hugo.Data.projects }}
+      {{- $url := printf "%sprojects/%s/" $main .name -}}
+      {{- if and $project .docs }}{{ $url = printf "%s%s/%sget-started/" $hub .name $lang }}{{ end }}
+      <a href="{{ $url }}"{{ if eq .name $project }} aria-current="true"{{ end }}>{{ partial "mark.html" (add $i 1) }}<span><b>{{ .name }}</b><br>{{ T (printf "mark%d" (add $i 1)) }}</span></a>
+    {{- end }}
+    <a class="dm-all" href="{{ $main }}projects/">{{ T "allProjects" }}</a>
+    {{- range $links }}<a class="dm-narrow" href="{{ .url }}">{{ .text }}</a>{{ end }}
+  </div>
+  {{- with $project }}
+    <nav class="dm-bar dm-docs" aria-label="{{ . }}">
+      <a class="dm-project" href="{{ site.Home.RelPermalink }}">
+        {{- range $i, $p := hugo.Data.projects }}{{ if eq .name $project }}{{ partial "mark.html" (add $i 1) }}{{ end }}{{ end -}}
+        {{ . }}</a>
+      {{- /* shortcut: one version of the docs is published, so this names it; make it a menu when a second one is. */ -}}
+      {{- with resources.Get "release.json" }}{{ with index (transform.Unmarshal .) "." }}
+        <a class="dm-version" href="https://github.com/Depthmark/{{ $project }}/releases/tag/v{{ . }}">v{{ . }}</a>
+      {{- end }}{{ end }}
+      {{- range site.Home.Sections.ByWeight }}
+        <a class="dm-section" href="{{ .RelPermalink }}"{{ if or (eq . $page) (.IsAncestor $page) }} aria-current="true"{{ end }}>{{ .LinkTitle }}</a>
+      {{- end }}
+      <span class="dm-tools">
+        {{- if site.Params.search.enable }}{{ partial "search.html" (dict "location" "navbar") }}{{ end }}
+        <button type="button" aria-label="{{ T "pages" }}" aria-expanded="false" class="hextra-hamburger-menu hx:cursor-pointer hx:p-2 hx:md:hidden">
+          {{- partial "utils/icon.html" (dict "name" "hamburger-menu" "attributes" "height=24") -}}
+        </button>
+      </span>
+    </nav>
+  {{- end }}
+</div>

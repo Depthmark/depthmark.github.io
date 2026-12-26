@@ -1,0 +1,12 @@
+{{- /* Hextra's index with two changes: the home page is in it, and headings with an
+     apostrophe show the apostrophe instead of its HTML code. */ -}}
+{{- $output := dict -}}
+{{- $pages := where .Site.Pages "Kind" "in" (slice "home" "page" "section") -}}
+{{- range where (where $pages "Content" "!=" "") "Params.excludeSearch" "!=" true -}}
+  {{- $data := dict -}}
+  {{- range $heading, $text := partial "utils/fragments" (dict "context" . "type" "content") -}}
+    {{- $data = merge $data (dict (htmlUnescape $heading) $text) -}}
+  {{- end -}}
+  {{- $output = merge $output (dict .RelPermalink (dict "title" .LinkTitle "data" $data)) -}}
+{{- end -}}
+{{- $output | jsonify -}}

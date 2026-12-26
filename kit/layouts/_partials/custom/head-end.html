@@ -1,0 +1,18 @@
+{{- /* Fonts are declared here, not in the stylesheet, because their address depends on the site's path. */ -}}
+<link rel="preload" href="{{ "fonts/Inter-Regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin />
+<style>
+{{- range slice
+  (slice "Inter" 400 "Inter-Regular")
+  (slice "Inter" 600 "Inter-SemiBold")
+  (slice "IBM Plex Sans" 600 "IBMPlexSans-SemiBold-Latin1")
+  (slice "IBM Plex Sans" 700 "IBMPlexSans-Bold-Latin1")
+  (slice "IBM Plex Mono" 400 "IBMPlexMono-Regular-Latin1")
+}}
+@font-face { font-family: "{{ index . 0 | safeCSS }}"; font-weight: {{ index . 1 }}; font-display: swap; src: url("{{ printf "fonts/%s.woff2" (index . 2) | relURL | safeCSS }}") format("woff2"); }
+{{- end }}
+</style>
+{{- /* A site's own styles, on top of the shared ones in css/custom.css. */ -}}
+{{ with resources.Get "css/site.css" }}{{ with . | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" />
+{{ end }}{{ end }}
+{{ with site.Params.googleSiteVerification }}<meta name="google-site-verification" content="{{ . }}" />{{ end }}

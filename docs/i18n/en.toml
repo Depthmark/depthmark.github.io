@@ -1,0 +1,72 @@
+[seeProjects]
+other = "See the four projects"
+[howTheyConnect]
+other = "How they connect"
+[restedOn]
+other = "The answer often rests on:"
+[docs]
+other = "Read the docs"
+[code]
+other = "Code on GitHub"
+
+# The connection diagram
+[mapTitle]
+other = "How the four projects connect"
+[mapDesc]
+other = "Rules and checks act on the pull request, access acts during the workflow run, and the record is kept after it. Two connections are not released yet: repositories-settings will require the ci-check result, and github-sts will give ci-logbook a read-only token and its log of exchanges. Helm charts install the released services on Kubernetes."
+[stage1]
+other = "Pull request"
+[stage1Note]
+other = "a change is proposed"
+[stage2]
+other = "Workflow run"
+[stage2Note]
+other = "a job asks for access"
+[stage3]
+other = "After the run"
+[stage3Note]
+other = "the record stays"
+[released]
+other = "Released"
+[comingSoon]
+other = "Coming soon"
+[box1a]
+other = "Shows setting changes in"
+[box1b]
+other = "a pull request, applies"
+[box1c]
+other = "them on merge"
+[box2a]
+other = "Will run each check in"
+[box2b]
+other = "its own sandbox and"
+[box2c]
+other = "report a check run"
+[box3a]
+other = "Trades a run’s identity"
+[box3b]
+other = "for a token limited to one"
+[box3c]
+other = "repository, one hour"
+[box4a]
+other = "Stores the job logs you"
+[box4b]
+other = "choose, once, and can"
+[box4c]
+other = "scan them for secrets"
+[link1a]
+other = "will set the ruleset that"
+[link1b]
+other = "requires its check run"
+[link2a]
+other = "will give a read-only"
+[link2b]
+other = "token and its exchange log"
+[helm]
+other = "Helm charts"
+[helmNote]
+other = "Install a released service on Kubernetes"
+[keyReleased]
+other = "released"
+[keyNotYet]
+other = "not released yet"

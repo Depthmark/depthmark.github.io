@@ -1,0 +1,14 @@
+# Shared by the main site and every project's docs. A site imports this module
+# and nothing else; the theme comes with it.
+module:
+  hugoVersion:
+    min: 0.158.0
+  imports:
+    - path: github.com/imfing/hextra
+
+params:
+  # The main site. Project docs link to it; override it to preview both together.
+  hub: https://depthmark.github.io/
+  theme:
+    default: dark
+    displayToggle: true

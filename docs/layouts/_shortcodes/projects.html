@@ -1,0 +1,13 @@
+<ul class="dm-projects">
+  {{- range (site.GetPage "/projects").RegularPages }}
+    <li>
+      {{ partial "mark.html" .Weight }}
+      <div>
+        <a href="{{ .RelPermalink }}">{{ T (printf "mark%d" .Weight) }}. {{ .Params.question }}</a>
+        <p class="dm-before">{{ T "restedOn" }} {{ .Params.before }}</p>
+      </div>
+      <p>{{ .Description }}</p>
+      <p class="dm-end"><code>{{ .Title }}</code><br>{{ partial "status.html" . }}</p>
+    </li>
+  {{- end }}
+</ul>

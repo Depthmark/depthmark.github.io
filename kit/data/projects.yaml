@@ -1,0 +1,7 @@
+# In the order of the marks. docs: the project publishes its own docs site.
+- name: repositories-settings
+  docs: true
+- name: ci-check
+- name: github-sts
+  docs: true
+- name: ci-logbook

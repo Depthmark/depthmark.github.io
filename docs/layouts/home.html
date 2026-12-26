@@ -1,0 +1,24 @@
+{{ define "main" }}
+  <main id="content">
+    <div class="dm-open">
+      <div class="dm-say">
+        <h1>{{ .Title }}</h1>
+        <p>{{ .Params.lead }}</p>
+        <div class="dm-go">
+          <a class="dm-button" href="{{ "projects/" | relLangURL }}">{{ T "seeProjects" }}</a>
+          <a class="dm-link" href="{{ "how-it-connects/" | relLangURL }}">{{ T "howTheyConnect" }}</a>
+        </div>
+      </div>
+      <ol class="dm-fields">
+        {{ range (site.GetPage "/projects").RegularPages }}
+          <li><a class="dm-field-{{ .Weight }}" href="{{ .RelPermalink }}">
+            <span>{{ T (printf "mark%d" .Weight) }}</span>
+            <b>{{ .Params.question }}</b>
+            <span class="dm-field-end"><code>{{ .Title }}</code><span>{{ partial "status.html" . }}</span></span>
+          </a></li>
+        {{ end }}
+      </ol>
+    </div>
+    <div class="content dm-page dm-home">{{ .Content }}</div>
+  </main>
+{{ end }}
