@@ -1,6 +1,9 @@
 name: Deploy the site to Pages
 
 on:
+  # Builds the site without publishing it. No path filter: the build is required
+  # on main, and a required check that never starts blocks the pull request.
+  pull_request:
   push:
     branches: [main]
     paths: [docs/**, kit/**, .github/workflows/deploy.yml]
@@ -12,7 +15,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 defaults:
@@ -21,6 +24,7 @@ defaults:
 
 jobs:
   build:
+    name: Site build
     runs-on: ubuntu-slim
     permissions:
       contents: read
@@ -57,11 +61,13 @@ jobs:
         run: hugo --source docs --gc --minify --panicOnWarning --baseURL "$BASE_URL"
 
       - name: Upload the site
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: docs/public
 
   deploy:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-slim
     needs: build
     environment:
