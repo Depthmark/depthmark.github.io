@@ -10,6 +10,7 @@ on:
   # The pages show each project's latest release, read when the site builds.
   schedule:
     - cron: "17 6 * * *"
+  # Each project's release.yml starts this once its release is published.
   workflow_dispatch:
 
 permissions: {}

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://depthmark.github.io/github-sts/schemas/sts/v1/trust-policy.json
+#
+# Each project's release.yml starts deploy.yml here once its release is published,
+# so the site shows the new version at once. Only the release bot can create tags
+# in these repositories. A new project goes in the pattern and in the sources.
+issuer: https://token.actions.githubusercontent.com
+audience: github-sts
+claim_pattern:
+  job_workflow_ref: 'Depthmark/(ci-check|ci-logbook|github-sts|repositories-settings)/\.github/workflows/release\.yml@refs/tags/v.*'
+github:
+  sources:
+    # ci-check
+    - owner_id: "268749784"
+      repository_id: "1510413848"
+    # ci-logbook
+    - owner_id: "268749784"
+      repository_id: "1510394323"
+    # github-sts
+    - owner_id: "268749784"
+      repository_id: "1198676434"
+    # repositories-settings
+    - owner_id: "268749784"
+      repository_id: "1222572952"
+  target:
+    owner_id: "268749784"
+    repository_id: "1512958367"
+permissions:
+  actions: write
