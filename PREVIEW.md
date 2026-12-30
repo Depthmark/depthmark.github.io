@@ -23,7 +23,7 @@ Use this to click from the main site into the github-sts docs and back.
 
 Open <http://localhost:1414/>. The github-sts docs are at <http://localhost:1414/github-sts/>, and the French pages are under `/fr/` on each site.
 
-This preview is a copy made when the command starts. After an edit, press Ctrl+C and run it again. The repositories-settings docs are not part of it, so their links open the published site.
+This preview is a copy made when the command starts. After an edit, press Ctrl+C and run it again. The repositories-settings and ci-logbook docs are not part of it, so their links open the published site.
 
 ## See one site while you edit it
 

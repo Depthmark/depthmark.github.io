@@ -1,14 +1,13 @@
 ---
 title: ci-logbook
 weight: 4
-description: En aperçu. Stocke une seule fois les journaux de tâches que vous choisissez et peut y chercher des secrets. Le stockage impossible à réécrire et les manifestes signés ne sont pas encore construits.
+description: Stocke une seule fois les journaux de tâches que vous choisissez et peut y chercher des secrets. Le stockage impossible à réécrire et les manifestes signés ne sont pas encore construits.
 question: Peut-on montrer ce qui s’est passé ?
 before: des journaux qui expirent, et la mémoire
-status: Bientôt disponible
 translationStatus: pending-review
 ---
 
-**ci-logbook est un aperçu, sans version publiée.** Son code est public : vous pouvez donc le compiler et l’essayer.
+GitHub supprime les journaux de tâches après un certain temps. ci-logbook garde ceux que vous choisissez sur votre propre stockage : ils sont encore là quand quelqu’un pose une question sur une ancienne exécution.
 
 ## Ce qu’il fait aujourd’hui
 

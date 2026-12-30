@@ -5,3 +5,4 @@
 - name: github-sts
   docs: true
 - name: ci-logbook
+  docs: true

@@ -13,7 +13,7 @@ other = "Code on GitHub"
 [mapTitle]
 other = "How the four projects connect"
 [mapDesc]
-other = "Rules and checks act on the pull request, access acts during the workflow run, and the record is kept after it. Two connections are not released yet: repositories-settings will require the ci-check result, and github-sts will give ci-logbook a read-only token and its log of exchanges. Helm charts install the released services on Kubernetes."
+other = "Rules and checks act on the pull request, access acts during the workflow run, and the record is kept after it. github-sts gives ci-logbook a read-only token. One connection is not released yet: repositories-settings will require the ci-check result. Helm charts install the released services on Kubernetes."
 [stage1]
 other = "Pull request"
 [stage1Note]
@@ -59,9 +59,9 @@ other = "will set the ruleset that"
 [link1b]
 other = "requires its check run"
 [link2a]
-other = "will give a read-only"
+other = "gives a read-only token"
 [link2b]
-other = "token and its exchange log"
+other = "that reads the job logs"
 [helm]
 other = "Helm charts"
 [helmNote]

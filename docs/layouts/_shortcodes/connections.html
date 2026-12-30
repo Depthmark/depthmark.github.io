@@ -1,4 +1,5 @@
-{{- /* Solid boxes are released, dashed ones are not. Change a box here when a project ships.
+{{- /* Solid is released, dashed is not. A box follows its project's releases. An arrow does
+     not: change its class and its words when a connection ships.
      The words are in i18n/. Each line of a box must stay under about 26 characters. */ -}}
 <figure class="dm-map" tabindex="0">
 <svg viewBox="15 15 730 400" role="img" aria-labelledby="dm-map-title dm-map-desc">
@@ -7,14 +8,16 @@
 <defs><marker id="dm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--line)"/></marker></defs>
 <g class="stage"><path d="M16 16H362L374 40L362 64H16Z"/><path d="M370 16H547L559 40L547 64H370L382 40Z"/><path d="M555 16H732L744 40L732 64H555L567 40Z"/></g>
 <g text-anchor="middle"><text class="name" x="189" y="37">{{ T "stage1" }}</text><text class="quiet" x="189" y="54">{{ T "stage1Note" }}</text><text class="name" x="468" y="37">{{ T "stage2" }}</text><text class="quiet" x="468" y="54">{{ T "stage2Note" }}</text><text class="name" x="653" y="37">{{ T "stage3" }}</text><text class="quiet" x="653" y="54">{{ T "stage3Note" }}</text></g>
-<path class="on" d="M102.500 64V100M472.500 64V100"/><path class="off" d="M287.500 64V100M657.500 64V100"/>
-<rect class="on" x="16" y="100" width="173" height="134"/><rect class="off" x="201" y="100" width="173" height="134"/><rect class="on" x="386" y="100" width="173" height="134"/><rect class="off" x="571" y="100" width="173" height="134"/>
-<rect x="177" y="106" width="6" height="6" fill="var(--mark-1)"/><rect x="362" y="106" width="6" height="6" fill="var(--mark-2)"/><rect x="547" y="106" width="6" height="6" fill="var(--mark-3)"/><rect x="732" y="106" width="6" height="6" fill="var(--mark-4)"/>
-<text class="quiet" x="28" y="120">{{ T "mark1" }}</text><text class="name" x="28" y="138">repositories-settings</text><text x="28" y="162">{{ T "box1a" }}</text><text x="28" y="178">{{ T "box1b" }}</text><text x="28" y="194">{{ T "box1c" }}</text><text class="quiet" x="28" y="220">{{ T "released" }}</text>
-<text class="quiet" x="213" y="120">{{ T "mark2" }}</text><text class="name" x="213" y="138">ci-check</text><text x="213" y="162">{{ T "box2a" }}</text><text x="213" y="178">{{ T "box2b" }}</text><text x="213" y="194">{{ T "box2c" }}</text><text class="quiet" x="213" y="220">{{ T "comingSoon" }}</text>
-<text class="quiet" x="398" y="120">{{ T "mark3" }}</text><text class="name" x="398" y="138">github-sts</text><text x="398" y="162">{{ T "box3a" }}</text><text x="398" y="178">{{ T "box3b" }}</text><text x="398" y="194">{{ T "box3c" }}</text><text class="quiet" x="398" y="220">{{ T "released" }}</text>
-<text class="quiet" x="583" y="120">{{ T "mark4" }}</text><text class="name" x="583" y="138">ci-logbook</text><text x="583" y="162">{{ T "box4a" }}</text><text x="583" y="178">{{ T "box4b" }}</text><text x="583" y="194">{{ T "box4c" }}</text><text class="quiet" x="583" y="220">{{ T "comingSoon" }}</text>
-<g class="off"><path d="M102.500 234V256H287.500V236" marker-end="url(#dm-arrow)"/><path d="M472.500 234V256H657.500V236" marker-end="url(#dm-arrow)"/></g>
+{{- range (site.GetPage "/projects").RegularPages }}
+{{- $n := .Weight }}{{ $tag := partial "release.html" .Title }}{{ $line := cond $tag "on" "off" }}
+<g transform="translate({{ mul 185 (sub $n 1) }})">
+<path class="{{ $line }}" d="M102.500 64V100"/><rect class="{{ $line }}" x="16" y="100" width="173" height="134"/><rect x="177" y="106" width="6" height="6" fill="var(--mark-{{ $n }})"/>
+<text class="quiet" x="28" y="120">{{ T (printf "mark%d" $n) }}</text><text class="name" x="28" y="138">{{ .Title }}</text>
+{{- range $i, $part := slice "a" "b" "c" }}<text x="28" y="{{ add 162 (mul 16 $i) }}">{{ T (printf "box%d%s" $n $part) }}</text>{{ end -}}
+<text class="quiet" x="28" y="220">{{ T (cond $tag "released" "comingSoon") }}</text>
+</g>
+{{- end }}
+<path class="off" d="M102.500 234V256H287.500V236" marker-end="url(#dm-arrow)"/><path class="on" d="M472.500 234V256H657.500V236" marker-end="url(#dm-arrow)"/>
 <g class="quiet" text-anchor="middle"><text x="195" y="274">{{ T "link1a" }}</text><text x="195" y="290">{{ T "link1b" }}</text><text x="565" y="274">{{ T "link2a" }}</text><text x="565" y="290">{{ T "link2b" }}</text></g>
 <rect class="on" x="16" y="316" width="728" height="56"/><text class="name" x="28" y="340">{{ T "helm" }}</text><text x="28" y="358">{{ T "helmNote" }}</text>
 <path class="on" d="M16 408H44"/><text class="quiet" x="52" y="412">{{ T "keyReleased" }}</text><path class="off" d="M132 408H160"/><text class="quiet" x="168" y="412">{{ T "keyNotYet" }}</text>

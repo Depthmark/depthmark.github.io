@@ -17,11 +17,12 @@ trap 'rm -rf "$out"' EXIT INT TERM
 
 hugo --quiet --source "$kit/../docs" --baseURL "$url" --destination "$out"
 
-# No kit there yet, so its links go to the published docs.
-for page in get-started fr/get-started; do
-  mkdir -p "$out/repositories-settings/$page"
-  echo "<meta http-equiv=\"refresh\" content=\"0;url=https://depthmark.github.io/repositories-settings/$page/\">" \
-    > "$out/repositories-settings/$page/index.html"
+# Links to these docs open the published site, unless their repository is given.
+for page in repositories-settings/get-started repositories-settings/fr/get-started \
+  ci-logbook/get-started ci-logbook/fr/get-started; do
+  mkdir -p "$out/$page"
+  echo "<meta http-equiv=\"refresh\" content=\"0;url=https://depthmark.github.io/$page/\">" \
+    > "$out/$page/index.html"
 done
 
 for repo; do
