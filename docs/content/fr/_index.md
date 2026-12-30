@@ -1,6 +1,6 @@
 ---
 title: Sachez ce qu’il y a sous chaque version
-lead: Depthmark crée des services open source pour les règles, les vérifications, les accès et les traces de la livraison logicielle sur GitHub. Deux sont publiés et deux seront bientôt disponibles.
+lead: Depthmark crée des services open source pour les règles, les vérifications, les accès et les traces de la livraison logicielle sur GitHub. Trois sont publiés et un sera bientôt disponible.
 translationStatus: pending-review
 ---
 
@@ -16,23 +16,23 @@ Quand la livraison accélère, les réponses qui reposent sur l’habitude et la
 
 {{< projects >}}
 
-Des charts Helm installent les deux services publiés sur Kubernetes.
+Des charts Helm installent les services publiés sur Kubernetes.
 
 ## Ce que cela ouvre pour la gouvernance
 
 Quand les règles se trouvent dans la demande de tirage et dans l’exécution, une équipe de plateforme peut encadrer plus de changements sans mettre une file d’attente devant eux.
 
-### Avec les deux projets publiés
+### Avec les projets publiés
 
 - **Fixer les limites une seule fois.** Un dépôt d’administration contient les valeurs par défaut et la politique de votre organisation, et les paramètres qui enfreignent cette politique sont refusés. Dans ces limites, chaque équipe change ses propres paramètres par une demande de tirage.
 - **Décider de l’accès à chaque exécution.** Une politique de confiance dit quelle charge de travail reçoit quelles permissions, sur un seul dépôt, pendant une heure. Le workflow ne stocke aucun jeton GitHub que quelqu’un doit renouveler.
 - **Relire une règle comme du code.** Les paramètres et les politiques de confiance sont des fichiers dans Git. Une demande de tirage montre qui a proposé un changement, qui l’a approuvé et quand il a été fusionné.
 - **Répondre avec des traces.** github-sts tient un journal d’audit des échanges de jetons : qui a demandé, quelle politique a décidé, et le résultat. repositories-settings journalise les changements de paramètres faits sans passer par lui, quand GitHub envoie un événement.
+- **Garder les journaux de tâches après leur suppression par GitHub.** ci-logbook stocke les journaux que vous choisissez sur votre propre volume et peut y chercher des secrets. Le stockage impossible à réécrire n’est pas encore construit.
 
-### Quand les deux autres seront publiés
+### Quand ci-check sera publié
 
 - **Repérer un workflow risqué avant la fusion.** ci-check est conçu pour analyser les fichiers de workflow sur la demande de tirage. Votre organisation choisira si un problème bloque la fusion ou donne seulement un avertissement.
-- **Garder les journaux de tâches après leur suppression par GitHub.** En aperçu, ci-logbook stocke déjà les journaux que vous choisissez et peut y chercher des secrets. Le stockage impossible à réécrire n’est pas encore construit.
 
 ## Comment les projets s’articulent
 
@@ -68,6 +68,6 @@ L’ancien problème est toujours là lui aussi. GitGuardian a compté [28,65 mi
 ## Où Depthmark s’arrête
 
 - **C’est vous qui l’exploitez.** Les services tournent sur votre infrastructure, chacun avec une clé de GitHub App que vous devez protéger. Une fois que vos tâches obtiennent leurs jetons de github-sts, elles ont besoin qu’il soit disponible.
-- **Le projet est jeune.** Les deux projets publiés sont en version 0.x. Lisez les notes de version avant de mettre à jour.
+- **Le projet est jeune.** Les projets publiés sont en version 0.x. Lisez les notes de version avant de mettre à jour.
 - **Des traces ne sont pas la conformité.** Elles peuvent appuyer un audit. Elles ne vous rendent pas conforme à un référentiel.
 - **D’autres portes demandent d’autres serrures.** Depthmark ne protège pas contre un jeton personnel volé, un ordinateur portable compromis ou une dépendance malveillante. Cela revient à votre fournisseur d’identité, à la protection de vos postes et à votre registre de paquets.

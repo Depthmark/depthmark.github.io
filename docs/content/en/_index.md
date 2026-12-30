@@ -1,6 +1,6 @@
 ---
 title: Know what’s under every release
-lead: Depthmark builds open-source services for the rules, checks, access and records behind software delivery on GitHub. Two are released and two are coming soon.
+lead: Depthmark builds open-source services for the rules, checks, access and records behind software delivery on GitHub. Three are released and one is coming soon.
 ---
 
 ## Writing stopped being the slow part
@@ -15,23 +15,23 @@ When delivery speeds up, answers that rest on habit and memory stop holding. Eac
 
 {{< projects >}}
 
-Helm charts install the two released services on Kubernetes.
+Helm charts install the released services on Kubernetes.
 
 ## What this opens up for governance
 
 When the rules sit in the pull request and the run, a platform team can govern more changes without putting a queue in front of them.
 
-### With the two released projects
+### With the released projects
 
 - **Set the limits once.** An admin repository holds your organization’s defaults and its policy, and settings that break the policy are refused. Within those limits, each team changes its own settings in a pull request.
 - **Decide access for each run.** A trust policy says which workload gets which permissions, on one repository, for one hour. The workflow stores no GitHub token that someone has to rotate.
 - **Review a rule like code.** Settings and trust policies are files in Git. A pull request shows who proposed a change, who approved it and when it merged.
 - **Answer from records.** github-sts keeps an audit log of token exchanges: who asked, which policy decided, and the result. repositories-settings logs setting changes made outside it, when GitHub sends an event for them.
+- **Keep job logs after GitHub deletes them.** ci-logbook stores the logs you choose on your own volume and can scan them for secrets. Storage that can’t be rewritten isn’t built yet.
 
-### When the other two are released
+### When ci-check is released
 
 - **Catch a risky workflow before it merges.** ci-check is designed to scan workflow files on the pull request. Your organization will choose whether a finding blocks the merge or only warns.
-- **Keep job logs after GitHub deletes them.** In preview, ci-logbook already stores the logs you choose and can scan them for secrets. Storage that can’t be rewritten isn’t built yet.
 
 ## How the projects connect
 
@@ -67,6 +67,6 @@ The older problem is still here too. GitGuardian counted [28.65 million new hard
 ## Where Depthmark stops
 
 - **You run it.** The services run on your infrastructure, each with a GitHub App key that is yours to protect. Once your jobs get their tokens from github-sts, they need it to be up.
-- **It’s early.** Both released projects are at version 0.x. Read the release notes before you upgrade.
+- **It’s early.** The released projects are at version 0.x. Read the release notes before you upgrade.
 - **Records aren’t compliance.** They can support an audit. They don’t make you compliant with a framework.
 - **Other doors need other locks.** Depthmark doesn’t protect against a stolen personal token, a compromised laptop or a malicious dependency. Those need your identity provider, your endpoint protection and your package registry.

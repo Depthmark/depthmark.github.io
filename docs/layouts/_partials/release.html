@@ -1,0 +1,17 @@
+{{- /* Returns the tag of a project's latest release, or "" before its first one.
+     Context: the project's name. GitHub answers 404 when there is no release, and
+     Hugo gives no value for a 404. Anything else is an error, and CI stops on it.
+     CI sets HUGO_GITHUB_TOKEN: its shared addresses run out of anonymous API calls. */ -}}
+{{- $tag := "" -}}
+{{- $url := printf "https://api.github.com/repos/Depthmark/%s/releases/latest" . -}}
+{{- $options := dict -}}
+{{- with os.Getenv "HUGO_GITHUB_TOKEN" }}{{ $options = dict "headers" (dict "Authorization" (printf "Bearer %s" .)) }}{{ end -}}
+{{- with try (resources.GetRemote $url $options) -}}
+  {{- with .Err -}}
+    {{- warnf "no release read from %s: %s" $url . -}}
+  {{- else with .Value -}}
+    {{- $tag = (transform.Unmarshal .).tag_name -}}
+    {{- if not $tag }}{{ warnf "no release tag from %s" $url }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $tag -}}

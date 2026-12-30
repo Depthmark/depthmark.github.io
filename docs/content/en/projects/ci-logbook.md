@@ -1,13 +1,12 @@
 ---
 title: ci-logbook
 weight: 4
-description: In preview. Stores the job logs you select, once, and can scan them for secrets. Storage that can’t be rewritten and signed manifests aren’t built yet.
+description: Stores the job logs you select, once, and can scan them for secrets. Storage that can’t be rewritten and signed manifests aren’t built yet.
 question: Can we show what happened?
 before: logs that expire, and memory
-status: Coming soon
 ---
 
-**ci-logbook is a preview, with no release yet.** Its code is public, so you can build it and try it.
+GitHub deletes job logs after a set time. ci-logbook keeps the ones you choose on your own storage, so they are still there when someone asks about an old run.
 
 ## What it does today
 

@@ -13,7 +13,7 @@ other = "Code sur GitHub"
 [mapTitle]
 other = "Comment les quatre projets s’articulent"
 [mapDesc]
-other = "Les règles et les vérifications agissent sur la demande de tirage, l’accès agit pendant l’exécution du workflow, et la trace est gardée ensuite. Deux liens ne sont pas encore publiés : repositories-settings exigera le résultat de ci-check, et github-sts donnera à ci-logbook un jeton en lecture seule et son journal d’échanges. Des charts Helm installent les services publiés sur Kubernetes."
+other = "Les règles et les vérifications agissent sur la demande de tirage, l’accès agit pendant l’exécution du workflow, et la trace est gardée ensuite. github-sts donne à ci-logbook un jeton en lecture seule. Un lien n’est pas encore publié : repositories-settings exigera le résultat de ci-check. Des charts Helm installent les services publiés sur Kubernetes."
 [stage1]
 other = "Demande de tirage"
 [stage1Note]
@@ -59,9 +59,9 @@ other = "définira le ruleset qui"
 [link1b]
 other = "exige sa vérification"
 [link2a]
-other = "donnera un jeton en lecture"
+other = "donne un jeton en lecture"
 [link2b]
-other = "et son journal d’échanges"
+other = "seule pour les journaux"
 [helm]
 other = "Charts Helm"
 [helmNote]

@@ -4,7 +4,6 @@ weight: 2
 description: Exécutera chaque vérification d’une demande de tirage dans son propre bac à sable. La première analyse les workflows GitHub Actions avec actionlint, zizmor et poutine.
 question: Le workflow lui-même est-il sûr ?
 before: quelqu’un qui lit chaque ligne
-status: Bientôt disponible
 translationStatus: pending-review
 ---
 

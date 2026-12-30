@@ -4,7 +4,6 @@ weight: 2
 description: Will run each check on a pull request in its own sandbox. The first one scans GitHub Actions workflows with actionlint, zizmor and poutine.
 question: Is the workflow itself safe to run?
 before: someone reading every line
-status: Coming soon
 ---
 
 **Nothing here is usable yet.** This page describes the design.
